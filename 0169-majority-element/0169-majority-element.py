@@ -6,7 +6,21 @@ class Solution(object):
         """
         n=len(nums)
         nums.sort()
-        return nums[n//2]
+        m=0
+        unique=nums[0]
+        for i in range(n):
+            if nums[i]==unique:
+                m+=1 
+            else:
+                if m>n/2:
+                    return unique
+                unique=nums[i]
+                m=1
+        if m>n/2:
+            return unique
+            
+
+
 
 
 
