@@ -4,14 +4,11 @@ class Solution(object):
         :type prices: List[int]
         :rtype: int
         """
-        low_buy=prices[0]
         profit=0
-        a=len(prices)
-        for i in range(1,a):
-            if prices[i]<low_buy:
-                low_buy=prices[i]
-            else:
-                profit=max(profit,prices[i]-low_buy)
+        j=0
+        for i in range(len(prices)):
+            j=i+1
+            while j<len(prices) and prices[j]>prices[i]:
+                profit=max(profit,prices[j]-prices[i])
+                j+=1
         return profit
-
-                
