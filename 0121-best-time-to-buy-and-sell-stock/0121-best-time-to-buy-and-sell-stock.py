@@ -5,10 +5,11 @@ class Solution(object):
         :rtype: int
         """
         profit=0
-        j=0
-        for i in range(len(prices)):
-            j=i+1
-            while j<len(prices) and prices[j]>prices[i]:
-                profit=max(profit,prices[j]-prices[i])
-                j+=1
+        buy=prices[0]
+        sell=0
+        for i in prices:
+            if i<=buy:
+                buy=i
+            elif i-buy>profit:
+                profit=i-buy
         return profit
